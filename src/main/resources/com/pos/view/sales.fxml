@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Laboratory 9: POS Sales Interface (Pastry Shop theme, Exercise 5 improved layout) -->
+<BorderPane xmlns="http://javafx.com/javafx/25.0.2"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.pos.controller.SalesController"
+            styleClass="app-bg"
+            prefWidth="1200.0"
+            prefHeight="700.0">
+
+    <stylesheets>
+        <URL value="@pos.css"/>
+    </stylesheets>
+
+    <!-- TOP HEADER -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="14.0">
+            <padding>
+                <Insets top="15.0" right="24.0" bottom="15.0" left="24.0"/>
+            </padding>
+
+            <Label text="PS" styleClass="brand-badge" alignment="CENTER"
+                   minWidth="44.0" minHeight="44.0" style="-fx-font-size: 15px;"/>
+
+            <VBox spacing="2.0">
+                <Label text="POS / SALES"
+                       styleClass="page-title"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+                <Label text="Fast pastry counter checkout — ring up orders and compute change."
+                       styleClass="page-crumb"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="lblCashier"
+                   text="Cashier: -"
+                   styleClass="role-badge"
+                   style="-fx-font-size: 13px; -fx-padding: 6 14 6 14;"/>
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <HBox spacing="18.0">
+            <padding>
+                <Insets top="18.0" right="20.0" bottom="18.0" left="20.0"/>
+            </padding>
+
+            <!-- AVAILABLE PRODUCTS -->
+            <VBox styleClass="panel-card" spacing="12.0" prefWidth="540.0" minWidth="480.0">
+                <padding>
+                    <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
+                </padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="Available Products"
+                           styleClass="section-title"
+                           style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Amber row = Low Stock (≤ 5)"
+                           styleClass="muted-note"/>
+                </HBox>
+
+                <!-- Exercise 4: Pressing Enter in txtSearch triggers #handleSearch -->
+                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtSearch"
+                               promptText="Search code, name, or category (press Enter)"
+                               onAction="#handleSearch"
+                               styleClass="pos-field"
+                               prefHeight="36.0"
+                               HBox.hgrow="ALWAYS"/>
+                    <Button text="SEARCH"
+                            onAction="#handleSearch"
+                            styleClass="secondary-button"
+                            prefHeight="36.0"
+                            minWidth="80.0"/>
+                    <Button text="REFRESH"
+                            onAction="#handleRefresh"
+                            styleClass="ghost-button"
+                            prefHeight="36.0"
+                            minWidth="80.0"/>
+                </HBox>
+
+                <TableView fx:id="tblProducts"
+                           styleClass="pos-table"
+                           VBox.vgrow="ALWAYS">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colProductCode"
+                                     text="Code"
+                                     prefWidth="85.0"
+                                     minWidth="70.0"/>
+                        <TableColumn fx:id="colProductName"
+                                     text="Product"
+                                     prefWidth="210.0"/>
+                        <TableColumn fx:id="colProductPrice"
+                                     text="Price"
+                                     prefWidth="95.0"/>
+                        <TableColumn fx:id="colProductStock"
+                                     text="Stock"
+                                     prefWidth="75.0"/>
+                    </columns>
+                </TableView>
+
+                <!-- Exercise 1: Quantity - / + controls beside txtQuantity -->
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Quantity:"
+                           styleClass="field-label"
+                           style="-fx-font-size: 13px;"/>
+                    <Button text="-"
+                            onAction="#handleDecreaseQty"
+                            styleClass="secondary-button"
+                            prefWidth="38.0"
+                            prefHeight="38.0"
+                            style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <TextField fx:id="txtQuantity"
+                               text="1"
+                               alignment="CENTER"
+                               styleClass="pos-field"
+                               prefWidth="70.0"
+                               prefHeight="38.0"/>
+                    <Button text="+"
+                            onAction="#handleIncreaseQty"
+                            styleClass="secondary-button"
+                            prefWidth="38.0"
+                            prefHeight="38.0"
+                            style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="ADD TO CART"
+                            onAction="#handleAddToCart"
+                            styleClass="small-primary"
+                            prefHeight="38.0"
+                            minWidth="140.0"
+                            style="-fx-font-size: 13px;"/>
+                </HBox>
+            </VBox>
+
+            <!-- SHOPPING CART -->
+            <VBox styleClass="panel-card" spacing="12.0" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
+                </padding>
+
+                <Label text="Shopping Cart"
+                       styleClass="section-title"
+                       style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+                <TableView fx:id="tblCart"
+                           styleClass="pos-table"
+                           VBox.vgrow="ALWAYS">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colCartCode"
+                                     text="Code"
+                                     prefWidth="80.0"/>
+                        <TableColumn fx:id="colCartName"
+                                     text="Product"
+                                     prefWidth="190.0"/>
+                        <TableColumn fx:id="colCartPrice"
+                                     text="Price"
+                                     prefWidth="90.0"/>
+                        <TableColumn fx:id="colCartQuantity"
+                                     text="Qty"
+                                     prefWidth="60.0"/>
+                        <TableColumn fx:id="colCartSubtotal"
+                                     text="Subtotal"
+                                     prefWidth="105.0"/>
+                    </columns>
+                </TableView>
+
+                <!-- Exercise 3: EDIT QUANTITY button alongside REMOVE SELECTED and CLEAR CART -->
+                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                    <Button text="EDIT QUANTITY"
+                            onAction="#handleEditCartQuantity"
+                            styleClass="secondary-button"
+                            prefHeight="36.0"/>
+                    <Button text="REMOVE SELECTED"
+                            onAction="#handleRemove"
+                            styleClass="danger-button"
+                            prefHeight="36.0"/>
+                    <Button text="CLEAR CART"
+                            onAction="#handleClearCart"
+                            styleClass="ghost-button"
+                            prefHeight="36.0"/>
+                </HBox>
+
+                <!-- TOTAL & PAYMENT SUMMARY BOX -->
+                <VBox spacing="10.0"
+                      style="-fx-background-color: #fbf6ef; -fx-background-radius: 10; -fx-border-color: #eadfd0; -fx-border-radius: 10;">
+                    <padding>
+                        <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+                    </padding>
+
+                    <Label fx:id="lblTotal"
+                           text="TOTAL: PHP 0.00"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #8a4b12;"/>
+
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label text="Amount Paid:"
+                               styleClass="field-label"
+                               style="-fx-font-size: 13px;"/>
+                        <TextField fx:id="txtAmountPaid"
+                                   promptText="0.00"
+                                   onAction="#handleCalculateChange"
+                                   styleClass="pos-field"
+                                   prefWidth="165.0"
+                                   prefHeight="38.0"/>
+                        <Button text="CALCULATE CHANGE"
+                                onAction="#handleCalculateChange"
+                                styleClass="secondary-button"
+                                prefHeight="38.0"/>
+                    </HBox>
+
+                    <Label fx:id="lblChange"
+                           text="CHANGE: PHP 0.00"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2b1a0e;"/>
+                </VBox>
+
+                <Button text="COMPLETE SALE"
+                        onAction="#handleCompleteSale"
+                        styleClass="primary-button"
+                        prefHeight="44.0"
+                        maxWidth="Infinity"/>
+
+                <Label fx:id="lblMessage"
+                       text=""
+                       wrapText="true"
+                       minHeight="24.0"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #C00000;"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

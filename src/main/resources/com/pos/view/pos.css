@@ -275,3 +275,20 @@
 .pos-table .table-row-cell:inactive:selected .table-cell {
     -fx-text-fill: #4a3626;
 }
+
+
+/* ---------- Laboratory 9: Sales Low Stock Indicator (Exercise 2) ---------- */
+.pos-table .table-row-cell:low-stock,
+.pos-table .table-row-cell:low-stock:odd {
+    -fx-background-color: #d97706, #fef3c7;
+    -fx-background-insets: 0, 0 0 0 4;
+}
+.pos-table .table-row-cell:low-stock:hover {
+    -fx-background-color: #d97706, #fde68a;
+}
+.pos-table .table-row-cell:low-stock:selected {
+    -fx-background-color: #b45309, #fcd34d;
+}
+.pos-table .table-row-cell:low-stock .table-cell {
+    -fx-text-fill: #92400e; -fx-font-weight: bold;
+}

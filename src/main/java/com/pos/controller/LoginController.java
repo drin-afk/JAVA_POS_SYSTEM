@@ -96,8 +96,14 @@ public class LoginController {
                     + "Re-save the user's password from User Management.");
             return false;
         }
+        // jBCrypt 0.4 only recognizes $2a$ prefixes; $2b$ and $2y$ hashes
+        // (e.g. from PHP/Python/Node) are compatible once normalized to $2a$.
+        String normalizedHash = storedHash;
+        if (storedHash.startsWith("$2b$") || storedHash.startsWith("$2y$")) {
+            normalizedHash = "$2a$" + storedHash.substring(4);
+        }
         try {
-            return BCrypt.checkpw(password, storedHash);
+            return BCrypt.checkpw(password, normalizedHash);
         } catch (IllegalArgumentException e) {
             System.err.println("Invalid BCrypt hash in database: " + e.getMessage());
             return false;

@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -89,12 +90,47 @@ public class DashboardController {
         return isAdministrator() ? "Administrator" : role;
     }
 
+    // Laboratory 9: opens the POS Sales Interface and passes logged-in cashier details.
     @FXML
     private void openSales() {
-        showModuleMessage(
-                "POS / Sales",
-                "The Sales module will be developed in Laboratory 9."
-        );
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/pos/view/sales.fxml")
+            );
+
+            Parent root = loader.load();
+
+            SalesController controller = loader.getController();
+            controller.setLoggedInUser(userId, fullName, role);
+
+            Stage stage = new Stage();
+            stage.setTitle("POS System - Sales");
+            stage.initOwner(welcomeLabel.getScene().getWindow());
+            stage.setScene(new Scene(root, 1200, 700));
+            stage.centerOnScreen();
+            stage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            Throwable rootCause = e;
+            while (rootCause.getCause() != null) {
+                rootCause = rootCause.getCause();
+            }
+            showError(
+                    "Sales Module Error",
+                    rootCause.getClass().getSimpleName()
+                            + ": " + rootCause.getMessage()
+            );
+        }
+    }
+
+    private void showError(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(title);
+        alert.setContentText(message);
+        styleDialog(alert);
+        alert.showAndWait();
     }
 
     // Laboratory 8: opens the real Product Management window
